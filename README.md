@@ -5,10 +5,10 @@
 
 - Grupo:
 - Integrantes:
-  - 
-  - 
-  - 
-  - 
+  - tipan 
+  - Morales
+  - Quispe
+  
 
 ## 2. Objetivo
 
