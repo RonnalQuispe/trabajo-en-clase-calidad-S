@@ -93,14 +93,20 @@ La clase `OrderManagementTest` utiliza Java puro. Cada comprobación exitosa imp
 | Stored regular order | Pedido regular recuperable |
 | Stored deferred order | Pedido diferido recuperable |
 | Unknown order | Resultado nulo para un pedido inexistente |
+| Empty order ID | Rechazo de identificador vacío |
+| Whitespace order ID | Rechazo de identificador formado solo por espacios |
+| Empty customer type | Rechazo de tipo de cliente vacío |
+| Whitespace customer type | Rechazo de tipo de cliente formado solo por espacios |
 
 Al finalizar correctamente, aparece:
 
 ```text
-Passed: 8
+Passed: 12
 ```
 
 También se imprimen las facturas y notificaciones correspondientes a los pedidos de prueba.
+
+Las ocho primeras comprobaciones corresponden a la línea base original; las cuatro adicionales verifican las nuevas validaciones de `Order`.
 
 **Importante:** las pruebas de regresión verifican el comportamiento funcional cubierto por las comprobaciones, no certifican el cumplimiento de SOLID. La calidad del diseño se evalúa mediante revisión del código y justificación técnica.
 

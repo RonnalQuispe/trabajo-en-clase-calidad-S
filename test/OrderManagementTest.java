@@ -5,6 +5,17 @@ public class OrderManagementTest {
         passed++;
         System.out.println("PASS: " + name);
     }
+    private static void rejectsInvalidOrder(
+            String name, String id, long amount, String customerType) {
+        try {
+            new Order(id, amount, customerType);
+            throw new AssertionError(name + " should reject invalid order");
+        } catch (IllegalArgumentException expected) {
+            passed++;
+            System.out.println("PASS: " + name);
+        }
+    }
+
     public static void main(String[] args) {
         DiscountCalculator calculator = new DiscountCalculator();
         Order regular = new Order("T1", 10000, "REGULAR");
@@ -18,6 +29,10 @@ public class OrderManagementTest {
         check("Stored regular order", service.findOrder("T1") == regular);
         check("Stored deferred order", service.findOrder("T2") == premium);
         check("Unknown order", service.findOrder("missing") == null);
+        rejectsInvalidOrder("Empty order ID", "", 10000, "REGULAR");
+        rejectsInvalidOrder("Whitespace order ID", "   ", 10000, "REGULAR");
+        rejectsInvalidOrder("Empty customer type", "T4", 10000, "");
+        rejectsInvalidOrder("Whitespace customer type", "T4", 10000, "   ");
         System.out.println("Passed: " + passed);
     }
 }

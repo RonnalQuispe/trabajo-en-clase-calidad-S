@@ -31,7 +31,7 @@ comportamiento funcional.
 | Comprobación | Resultado (PASS / FAIL) |
 |--------------|-------------------------|
 | Compilación y ejecución | |
-| Ocho pruebas de regresión originales | |
+| 12 pruebas: 8 originales y 4 de validación de datos | |
 | Descuento VIP del 20 % | |
 | Pago inmediato y diferido | |
 | Generación de facturas y notificaciones | |
